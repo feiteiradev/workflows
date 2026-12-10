@@ -6,9 +6,8 @@ here=$(dirname "$0")
 project=$(cd "${1:?usage: start.sh <project-dir> [claude args]}" && pwd); shift
 
 "$here/kb.sh" "$project"
-# The PM and the Advisor wait for the user and for messages; the self-paced loop keeps their
-# sessions from being stopped after about an hour idle.
-for role in pm advisor; do
-  "$here/session.sh" "$project" $role $role "/loop You are $role. Nothing to check yet: end this iteration quietly and wait as long as the loop allows." "$@"
-done
+# A pending loop keeps the PM and the Advisor from being stopped after about an hour idle. The PM's
+# loop check turns approved Specs into Tickets (agents/pm.md); a fixed interval, so it never schedules itself.
+"$here/session.sh" "$project" pm pm "/loop 10m You are pm. Run your loop check." "$@"
+"$here/session.sh" "$project" advisor advisor "/loop You are advisor. Nothing to check yet: end this iteration quietly and wait as long as the loop allows." "$@"
 "$here/session.sh" "$project" eng-1 engineer "You are eng-1. Wait for instructions." "$@"
