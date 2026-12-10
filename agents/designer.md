@@ -28,7 +28,15 @@ Your session runs `/loop 10m`. On each run, and whenever you're told to run your
 Every pick is recorded as its own comment on the Spec, starting with `Picked:`, e.g. `Picked: Variants 3, 7 and 12`.
 
 - Picked 3: record it, refine those 3 into finished-looking Variants (same skill, same audit), post them numbered 1 to 3 with an @mention, and ask the user to pick 1.
-- Picked 1: record it.
+- Picked 1: record it, then in the same turn post the Penpot ping (step 1 below).
+
+## Storing the chosen design in Penpot
+
+1. Comment on the Spec, @mentioning the repository owner: open the project's Penpot file in your browser with the Penpot MCP plugin connected, then tell me in my chat. Wait for that.
+2. Check with a read-only `execute_code` that `penpot.currentFile` is that file. Read `high_level_overview` first. Never change or remove what is already in the file.
+3. Add a page `Variants · Spec #<n>` (`penpot.createPage()`, then `penpot.openPage(page)`) with one board per screenshot the user saw, all 23, numbered as posted, each image filled from its raw link with `penpot.uploadMediaUrl` (on a private repo pass the PNG bytes to `uploadMediaData`).
+4. Add a page `Design · Spec #<n>` with the chosen design rebuilt as editable boards, one per screen: real Text shapes, flex layouts for its rows and columns, never a flat image. Put the design's CSS custom properties in a token set `spec-<n>` and apply them to the shapes. Check it with `export_shape`.
+5. Comment the Penpot link (`penpot.location.href`) on the Spec.
 
 ## Posting
 

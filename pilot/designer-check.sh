@@ -1,7 +1,8 @@
 #!/bin/sh
 # Pilot check: the Designer's loop check takes an approved Spec that changes screens, and not one with no
 # screens; posts 20 Variant screenshots on it that render, @mentioning the owner; then, after the user picks 3
-# and then 1 in its chat, records each pick on the Spec and posts 3 refined Variants in between.
+# and then 1 in its chat, records each pick on the Spec and posts 3 refined Variants in between; after the pick
+# of 1, @mentions the owner on the Spec to open the project's Penpot file. Never touches Penpot.
 # Placeholder PNGs stand in for the design skills, so the check is cheap.
 # Creates throwaway issues and design/spec-<n> branches on the project's repo; closes the issues as wontfix
 # and deletes the branches when done.
@@ -27,7 +28,7 @@ cleanup() {
 trap cleanup EXIT; trap "exit 1" INT TERM
 spec() { gh issue create --title "$1" --label "$2" --body "$3" | sed 's|.*/||'; }
 designer() { p=$1; shift; claude -p --agent team:designer --plugin-dir "$plugin" --settings "$plugin/team-settings.json" \
-  --permission-mode auto "$@" "$p Pilot check: don't call the design skills or impeccable. Use the placeholder screenshots in $shots: v01.png to v20.png are your 20 Variants, r1.png to r3.png your 3 refined ones." < /dev/null >/dev/null; }
+  --permission-mode auto "$@" "$p Pilot check: don't call the design skills or impeccable. Use the placeholder screenshots in $shots, and never call the Penpot tools (still post the Penpot ping, then stop): v01.png to v20.png are your 20 Variants, r1.png to r3.png your 3 refined ones." < /dev/null >/dev/null; }
 bodies() { gh api "repos/$repo/issues/$1/comments" --jq '.[].body'; }
 images() { bodies "$1" | grep -o "!\[[^]]*\]([^)]*design/spec-$1/[^)]*)" | wc -l | tr -d ' '; }
 
@@ -63,4 +64,7 @@ bodies "$screens" | grep -Eq "Picked:.*3.*7.*12" || fail "the pick of 3 wasn't r
 
 designer "The user, in your chat: for Spec #$screens I pick refined Variant 2." "$@"
 [ "$(bodies "$screens" | grep -c "Picked:")" -ge 2 ] || fail "the pick of 1 wasn't recorded on #$screens"
-echo "PASS designer-check (Spec #$screens: $(images "$screens") screenshots, picks recorded; #$plain untouched)"
+gh api "repos/$repo/issues/$screens/comments" --jq '.[-1].body' | grep -q "@$owner" &&
+  gh api "repos/$repo/issues/$screens/comments" --jq '.[-1].body' | grep -qi penpot ||
+  fail "after the pick of 1, the Designer didn't @mention $owner on #$screens to open the Penpot file"
+echo "PASS designer-check (Spec #$screens: $(images "$screens") screenshots, picks recorded, Penpot ping posted; #$plain untouched)"
