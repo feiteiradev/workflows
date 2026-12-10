@@ -15,7 +15,7 @@ claude plugin install team@feiteiradev-workflows --scope local
 | Check | How |
 |---|---|
 | Re-running `/team:start` creates no duplicate sessions, and brings a stopped Engineer back | `pilot/restart-check.sh ~/Documents/dev/f1rm` |
-| `/team:start` starts the PM and the Advisor once each, and a message from the PM reaches the Advisor | `pilot/spec-side-check.sh ~/Documents/dev/f1rm` (stops the Team when done) |
+| `/team:start` starts the PM, the Advisor and the Designer once each, and a message from the PM reaches the Advisor | `pilot/spec-side-check.sh ~/Documents/dev/f1rm` (stops the Team when done) |
 | During an interview the user sees questions from both, the Advisor's marked `[Advisor]` | Manual: `claude attach pm`, bring a small idea, and check `[Advisor]` questions appear |
 | The interview ends in a Spec issue labelled `spec` and `needs-triage`, not `ready-for-agent` | Manual: finish that interview with `/to-spec`, then `gh issue view <n> --json labels` |
 | Two Engineer sessions in different worktrees share one Memory, and Memory never shows up as a change git could commit | `pilot/memory-check.sh ~/Documents/dev/f1rm` |
@@ -23,7 +23,10 @@ claude plugin install team@feiteiradev-workflows --scope local
 | An Engineer answers a past decision from the Knowledge base without asking the user, and records a decision made in chat as an ADR (with its index line), a glossary term or a context-file line before its session ends | `pilot/kb-agent-check.sh ~/Documents/dev/f1rm "On 2026-10-19 f1rm raised its machine-wide cap on working background sessions from 6 to what? Answer with the number." 30 --model haiku` |
 | An approved Spec with no screens becomes sub-issue Tickets labelled `ready-for-agent`, joined by native blocked-by links, at the PM's loop check with no prompt naming the Spec; a Spec still `needs-triage` and an approved Spec that changes screens get none | `pilot/tickets-check.sh ~/Documents/dev/f1rm --model haiku` (closes its throwaway issues as `wontfix`) |
 | Each Ticket is small enough for a pull request of about 200 lines, excluding tests and lockfiles | Manual: read the Tickets that check made before they close, or a real Spec's |
+| The Designer's loop check takes an approved Spec that changes screens and not one with no screens, posts 20 Variant screenshots on it that render, @mentioning the owner, and makes no Tickets; a pick of 3 in its chat is recorded as a `Picked:` comment and 3 refined Variants are posted; a pick of 1 is recorded | `pilot/designer-check.sh ~/Documents/dev/f1rm --model haiku` (placeholder PNGs stand in for the design skills; closes its issues as `wontfix` and deletes its `design/spec-<n>` branches) |
+| Real Variants: the Designer uses design-taste-frontend for a website and imagegen-frontend-mobile for app screens, has impeccable audit their UX, and the 20 are real different directions | Manual: approve a real screens Spec, wait for the loop, read the Spec on your phone |
+| You pick 3, then 1, in the Designer's chat | Manual: `claude attach designer`, pick, and check the `Picked:` comments and the 3 refined Variants on the Spec |
 | Engineers pick up the new Tickets | Pending #4 (the Engineers' loop) |
-| A stuck Ticket gets one comment @mentioning the user, from the machine account | Pending #2 (the machine account): the PM's loop check posts it today as whoever `gh` is logged in as |
+| A stuck Ticket gets one comment @mentioning the user, and Variants ready pings the user, from the machine account | Pending #2 (the machine account): the PM and the Designer post as whoever `gh` is logged in as, and GitHub doesn't notify you of your own @mention |
 
 Pass `--model haiku` to any script for a cheap run, and `--plugin-dir <checkout>` to test a branch other than the installed one. `restart-check.sh` leaves `eng-1` running. The two Knowledge base checks work on a throwaway clone and never touch the project.
