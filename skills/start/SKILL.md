@@ -8,3 +8,5 @@ Run this and show the user its output:
 ```bash
 "${CLAUDE_PLUGIN_ROOT}/skills/start/start.sh" "${CLAUDE_PROJECT_DIR}"
 ```
+
+If `docs/context.md` still starts its text with `TODO:`, replace that line with what this project is, who it is for and its current state, from the README and the repo, in under 20 lines.
