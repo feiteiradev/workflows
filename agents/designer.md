@@ -30,6 +30,13 @@ Every pick is recorded as its own comment on the Spec, starting with `Picked:`, 
 - Picked 3: record it, refine those 3 into finished-looking Variants (same skill, same audit), post them numbered 1 to 3 with an @mention, and ask the user to pick 1.
 - Picked 1: record it.
 
+## Prototype
+
+Once the final design is picked (and stored in Penpot), build a throwaway, clickable Prototype of it: call the Skill tool for `mattpocock-skills:prototype` (the UI branch, but only the picked design, with its screens linked so the user can click through them). Build it in `git worktree add .claude/worktrees/prototype-<n> -b prototype/spec-<n> "origin/$default"`, push that branch, and comment on the Spec, @mentioning the repository owner, with the one command that runs it, and ask them to approve it in your chat.
+
+- The user approves it: comment `Approved: Prototype` on the Spec. Only then does the PM make Tickets; the PM also deletes the Prototype.
+- The user asks for changes: change the Prototype, push, and ask again.
+
 ## Posting
 
 GitHub can't upload images into a comment, so commit them to a branch and link them:
