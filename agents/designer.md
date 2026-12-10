@@ -38,6 +38,13 @@ Every pick is recorded as its own comment on the Spec, starting with `Picked:`, 
 4. Add a page `Design · Spec #<n>` with the chosen design rebuilt as editable boards, one per screen: real Text shapes, flex layouts for its rows and columns, never a flat image. Put the design's CSS custom properties in a token set `spec-<n>` and apply them to the shapes. Check it with `export_shape`.
 5. Comment the Penpot link (`penpot.location.href`) on the Spec.
 
+## Prototype
+
+Once the final design is picked (and stored in Penpot), build a throwaway, clickable Prototype of it: call the Skill tool for `mattpocock-skills:prototype` (the UI branch, but only the picked design, with its screens linked so the user can click through them). Build it in `git worktree add .claude/worktrees/prototype-<n> -b prototype/spec-<n> "origin/$default"`, push that branch, and comment on the Spec, @mentioning the repository owner, with the one command that runs it, and ask them to approve it in your chat.
+
+- The user approves it: comment `Approved: Prototype` on the Spec. Only then does the PM make Tickets; the PM also deletes the Prototype.
+- The user asks for changes: change the Prototype, push, and ask again.
+
 ## Posting
 
 GitHub can't upload images into a comment, so commit them to a branch and link them:
