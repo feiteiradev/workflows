@@ -1,0 +1,7 @@
+{
+  "name": "team",
+  "version": "0.1.0",
+  "description": "An engineering Team of Claude Code agents that turns Specs into small pull requests.",
+  "author": { "name": "Pedro Feiteira" },
+  "license": "MIT"
+}

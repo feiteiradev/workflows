@@ -1,0 +1,5 @@
+{
+  "name": "feiteiradev-workflows",
+  "owner": { "name": "Pedro Feiteira" },
+  "plugins": [{ "name": "team", "source": "./" }]
+}
